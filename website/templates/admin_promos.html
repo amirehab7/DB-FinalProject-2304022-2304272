@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Promo codes</h1>
+<form method="post" class="card"><div class="row"><div><label>Code</label><input name="code" required></div><div><label>Discount %</label><input type="number" name="discount_pct" min="1" max="90" required></div>
+<div><label>Valid from</label><input type="date" name="valid_from" required></div><div><label>Valid to</label><input type="date" name="valid_to" required></div><div><label>Max uses (blank = unlimited)</label><input type="number" name="max_uses" min="1"></div></div><br><button>Create code</button></form>
+<br><div class="wrap"><table><tr><th>Code</th><th>Discount</th><th>Valid</th><th>Max uses</th><th>Status</th><th></th></tr>
+{% for p in promos %}<tr><td>{{ p.code }}</td><td>{{ p.discount_pct }}%</td><td>{{ p.valid_from }} to {{ p.valid_to }}</td><td>{{ p.max_uses or 'Unlimited' }}</td><td>{{ 'Active' if p.is_active else 'Paused' }}</td>
+<td><form method="post" action="{{ url_for('promo_toggle', pid=p.promo_id) }}"><button class="ghost">{{ 'Pause' if p.is_active else 'Activate' }}</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

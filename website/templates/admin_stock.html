@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Stock</h1><h2>Running low</h2>
+{% if not low %}<p>Every product is above its reorder level.</p>{% else %}<div class="wrap"><table><tr><th>Product</th><th>Stock</th><th>Reorder level</th><th>Supplier</th><th></th></tr>
+{% for p in low %}<tr><td>{{ p.name }}</td><td class="bad">{{ p.stock_qty }}</td><td>{{ p.reorder_level }}</td><td>{{ p.supplier }}</td>
+<td>{% if p.on_order %}<span class="muted">Order pending</span>{% else %}<form method="post" action="{{ url_for('admin_reorder', pid=p.product_id) }}"><button>Reorder {{ p.reorder_qty }}</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% endif %}
+<h2>Supplier orders</h2><div class="wrap"><table><tr><th>#</th><th>Supplier</th><th>Items</th><th>Status</th><th></th></tr>
+{% for o in sos %}<tr><td>{{ o.so_id }}</td><td>{{ o.supplier }}</td><td>{{ o["items"] }}</td><td>{{ o.status }}</td>
+<td>{% if o.status == 'pending' %}<form method="post" action="{{ url_for('admin_receive', so=o.so_id) }}"><button>Confirm arrival</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

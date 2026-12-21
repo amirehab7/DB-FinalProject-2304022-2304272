@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h1>Checkout</h1>
+<div class="split"><div class="wrap"><table class="sum"><tr><th>Item</th><th>Qty</th><th>Total</th></tr>{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>${{ i.line }}</td></tr>{% endfor %}
+<tr><td colspan="2">Subtotal</td><td>${{ subtotal }}</td></tr>
+{% if promo %}<tr><td colspan="2" class="ok">Promo {{ code }} ({{ promo.discount_pct }}% off)</td><td class="ok">-${{ discount }}</td></tr>{% endif %}
+<tr><th colspan="2">Total to pay</th><th style="text-align:right">${{ total }}</th></tr></table></div>
+<form method="post" class="card"><label style="margin-top:0">Shipping address</label><input name="address" value="{{ address }}" required>
+<label>Payment method</label><select name="payment">{% for v,n in [('card','Credit / debit card'),('wallet','Mobile wallet'),('cash_on_delivery','Cash on delivery')] %}<option value="{{ v }}" {{ 'selected' if payment==v }}>{{ n }}</option>{% endfor %}</select>
+<label>Promo code (optional)</label><div class="row"><input name="promo" value="{{ code }}" placeholder="e.g. SAVE10"><button class="ghost" name="action" value="apply" formnovalidate>Apply</button></div>
+<br><button style="width:100%" name="action" value="pay">Pay ${{ total }}</button></form></div>{% endblock %}

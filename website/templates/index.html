@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import art %}{% block body %}
+{% if not s and not c %}<section class="hero"><div><h1>Level up your setup</h1><p>Keyboards, headsets, controllers and monitors, in stock and ready to ship.</p><a class="btn" href="#shop">Shop the gear</a></div>{{ art('Controllers') }}</section>{% endif %}
+<form class="row" id="shop" method="get"><input name="q" value="{{ s }}" placeholder="Search for a mouse, headset, monitor..."><input type="hidden" name="cat" value="{{ c }}"><button>Search</button></form>
+<div class="chips"><a class="chip {{ 'on' if not c }}" href="{{ url_for('index', q=s) }}">All gear</a>{% for k in cats %}<a class="chip {{ 'on' if c|string==k.category_id|string }}" href="{{ url_for('index', q=s, cat=k.category_id) }}">{{ k.name }}</a>{% endfor %}</div>
+{% if not products %}<p>No products match. Try a shorter search or another category.</p>{% endif %}
+<div class="grid">{% for p in products %}<div class="card product">{{ art(p.category) }}<div class="body"><span class="badge">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p>
+<div class="price">${{ p.price }}</div>
+{% if not p.is_active %}<div class="bad">Hidden from customers</div>{% endif %}
+{% if p.stock_qty > p.reorder_level %}<div class="ok">In stock</div>{% elif p.stock_qty > 0 %}<div class="bad">Only {{ p.stock_qty }} left</div>{% else %}<div class="bad">Out of stock</div>{% endif %}
+{% if session.role == 'customer' %}<form method="post" action="{{ url_for('cart_add', pid=p.product_id) }}"><button style="width:100%" {{ 'disabled' if p.stock_qty < 1 or not p.is_active }}>{{ 'Add to cart' if p.stock_qty > 0 else 'Unavailable' }}</button></form>
+{% elif not session.uid %}<a href="{{ url_for('login') }}">Log in to buy</a>{% endif %}</div></div>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% macro art(cat) %}{% set k = {'Keyboards & Mice':'kb','Headsets':'hs','Controllers':'ct','Monitors':'mn'}.get(cat,'ac') %}
+<div class="art" style="--h:{{ {'kb':270,'hs':330,'ct':190,'mn':215}.get(k,150) }}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+{% if k=='kb' %}<rect x="5" y="18" width="54" height="28" rx="4"/><path d="M13 27h4M23 27h4M33 27h4M43 27h7M16 37h32"/>
+{% elif k=='hs' %}<path d="M13 36V30a19 19 0 0 1 38 0v6"/><rect x="8" y="34" width="10" height="17" rx="4"/><rect x="46" y="34" width="10" height="17" rx="4"/><path d="M51 51q0 6-11 6"/>
+{% elif k=='ct' %}<path d="M20 20h24c8 0 12 9 14 22 1 6-5 8-9 3l-5-6H20l-5 6c-4 5-10 3-9-3 2-13 6-22 14-22z"/><path d="M22 29v7M18.5 32.5h7M42 30h.01M47 34h.01"/>
+{% elif k=='mn' %}<rect x="5" y="9" width="54" height="34" rx="4"/><path d="M23 55h18M32 43v12"/>
+{% else %}<path d="M32 7l21 12v26L32 57 11 45V19z"/><path d="M32 22v20M22 32h20"/>{% endif %}</svg></div>{% endmacro %}

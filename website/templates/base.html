@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Respawn Gear | Gaming store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a1a;--card:#16143a;--line:#2d2a66;--ink:#eceaff;--mut:#9f9bd0;--acc:#ff2e88;--vio:#7c3aed;--cy:#22d3ee;--ok:#2be4a0;--bad:#ff6b6b;--disp:"Rajdhani","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 88% -8%,#3b1473 0,transparent 60%),radial-gradient(700px 420px at -8% 8%,#093a56 0,transparent 55%),var(--bg) fixed}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px 28px;background:rgba(11,10,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--disp);font-weight:600;font-size:1.08rem}
+nav a{color:var(--mut);text-decoration:none;transition:color .15s}nav a:hover{color:var(--cy)}
+nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:1.65rem;font-weight:700;color:#fff;letter-spacing:.01em}
+nav .brand svg{color:var(--acc);filter:drop-shadow(0 0 6px var(--acc))}
+nav .pill{background:var(--acc);color:#fff;border-radius:99px;padding:1px 9px;font-size:.9rem}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 70px}
+h1,h2,h3{font-family:var(--disp);letter-spacing:.01em;line-height:1.1}h1{font-size:2.5rem;margin:.1em 0 .5em}h2{font-size:1.7rem;margin:1.8em 0 .6em;color:var(--cy)}h3{font-size:1.35rem}
+.flash{background:#1d1a52;border:1px solid var(--vio);border-left:4px solid var(--cy);padding:11px 15px;margin-bottom:12px;border-radius:8px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding:38px;margin-bottom:26px;border:1px solid var(--line);border-radius:18px;
+background:linear-gradient(120deg,rgba(124,58,237,.28),rgba(255,46,136,.16)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.04) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.04) 31px 32px)}
+.hero h1{font-size:3.4rem;margin:0 0 .25em;text-shadow:0 0 24px rgba(255,46,136,.55)}.hero p{color:var(--mut);font-size:1.1rem;max-width:34ch;margin:0 0 20px}
+.hero .art{width:min(260px,100%);margin:auto;aspect-ratio:1;border-radius:28px;box-shadow:0 0 60px rgba(34,211,238,.35)}.hero .art svg{width:60%;height:60%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.product{display:flex;flex-direction:column;padding:0;overflow:hidden}.product:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 8px 30px rgba(255,46,136,.25)}
+.product .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.product h3{margin:0}.product p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
+.art{display:grid;place-items:center;aspect-ratio:16/10;background:linear-gradient(135deg,hsl(var(--h) 70% 24%),hsl(calc(var(--h) + 40) 80% 10%));color:hsl(var(--h) 100% 72%)}.art svg{width:42%;height:70%;filter:drop-shadow(0 0 8px currentColor)}
+.badge{align-self:flex-start;font-size:.82rem;color:var(--cy);border:1px solid var(--cy);border-radius:99px;padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.chip{padding:5px 15px;border:1px solid var(--line);border-radius:99px;color:var(--mut);text-decoration:none;font-family:var(--disp);font-weight:600}
+.chip:hover{border-color:var(--cy);color:var(--cy)}.chip.on{background:var(--vio);border-color:var(--vio);color:#fff}
+.price{font-family:var(--disp);font-size:1.7rem;font-weight:700;color:#fff}.muted{color:var(--mut);font-size:.92rem}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+button,.btn{background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;border:0;border-radius:9px;padding:9px 18px;font:600 1.05rem var(--disp);cursor:pointer;text-decoration:none;display:inline-block;transition:box-shadow .15s,transform .15s}
+button:hover,.btn:hover{box-shadow:0 0 20px rgba(255,46,136,.6);transform:translateY(-1px)}
+button.ghost{background:transparent;color:var(--cy);border:1px solid var(--cy)}button.ghost:hover{box-shadow:0 0 14px rgba(34,211,238,.5)}button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#0f0d2b;color:var(--ink);width:100%}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+label{display:block;margin:12px 0 4px;font-weight:600;color:var(--mut)}form.inline{display:inline}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}.row>button{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#211e59;color:var(--cy);font-family:var(--disp);font-size:1.05rem}tr:last-child td{border-bottom:0}tr:hover td{background:rgba(124,58,237,.1)}.wrap{overflow-x:auto}
+.narrow{max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 26px 26px;margin:0 auto}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}.sum td:last-child{text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.stat{border-left:4px solid var(--acc)}.stat b{display:block;font:700 2.4rem var(--disp);color:#fff}.stat:nth-child(2){border-color:var(--cy)}.stat:nth-child(3){border-color:var(--ok)}.stat:nth-child(4){border-color:var(--vio)}
+a{color:var(--cy)}footer{text-align:center;color:var(--mut);padding:26px}:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}.hero{padding:24px}.hero h1{font-size:2.5rem}.hero .art{display:none}}
+</style></head><body>
+<nav><a class="brand" href="{{ url_for('index') }}"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M32 6l22 13v26L32 58 10 45V19z"/><path d="M24 32l6 6 12-12"/></svg>Respawn Gear</a>
+<a href="{{ url_for('index') }}">Shop</a>
+{% if session.role == 'customer' %}<a href="{{ url_for('cart') }}">Cart <span class="pill">{{ cart_count }}</span></a><a href="{{ url_for('orders') }}">My orders</a>{% endif %}
+{% if session.role == 'admin' %}<a href="{{ url_for('admin_products') }}">Products</a><a href="{{ url_for('admin_stock') }}">Stock</a><a href="{{ url_for('admin_promos') }}">Promo codes</a><a href="{{ url_for('admin_reports') }}">Reports</a>{% endif %}
+{% if session.uid %}<a href="{{ url_for('profile') }}">{{ session.name }}</a><a href="{{ url_for('logout') }}">Log out</a>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a class="btn" href="{{ url_for('register') }}">Sign up</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>Respawn Gear. Play more, wait less.</footer></body></html>

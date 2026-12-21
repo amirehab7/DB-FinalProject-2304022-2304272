@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>My orders</h1>{% if not orders %}<p>You haven't ordered yet. <a href="{{ url_for('index') }}">Start shopping</a>.</p>{% endif %}
+{% for o in orders %}<div class="card" style="margin-bottom:14px;{{ 'opacity:.6' if o.status == 'cancelled' }}"><b>Order #{{ o.order_id }}</b> <span class="{{ 'ok' if o.status == 'paid' else 'bad' }}">{{ o.status|capitalize }}</span>
+<span class="muted">{{ o.order_date.strftime('%d %b %Y, %H:%M') }} - {{ o.payment_method.replace('_',' ') }}</span>
+<ul>{% for i in o["items"] %}<li>{{ i.name }} x{{ i.quantity }} at ${{ i.unit_price }}</li>{% endfor %}</ul>
+<div>Subtotal ${{ o.subtotal }}{% if o.code %} | Promo {{ o.code }}: -${{ o.discount_amount }}{% endif %} | <b>Total ${{ o.total }}</b></div>
+{% if o.status == 'paid' %}<form method="post" action="{{ url_for('order_cancel', oid=o.order_id) }}" onsubmit="return confirm('Cancel order #{{ o.order_id }}? Your items will be returned to stock.')" style="margin-top:10px"><button class="ghost">Cancel order</button></form>{% endif %}</div>{% endfor %}{% endblock %}

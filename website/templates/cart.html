@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Your cart</h1>
+{% if not items %}<p>Your cart is empty. <a href="{{ url_for('index') }}">Browse the shop</a>.</p>{% else %}
+<div class="wrap"><table><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Line total</th></tr>
+{% for i in items %}<tr><td>{{ i.name }}{% if i.quantity >= i.stock_qty %}<div class="muted">Max available: {{ i.stock_qty }}</div>{% endif %}</td><td>${{ i.price }}</td>
+<td><form class="inline" method="post" action="{{ url_for('cart_update', pid=i.product_id) }}"><input type="number" name="quantity" min="0" max="{{ i.stock_qty }}" value="{{ i.quantity }}" style="width:80px"> <button class="ghost">Update</button></form></td><td>${{ i.line }}</td></tr>{% endfor %}
+<tr><th colspan="3">Subtotal</th><th>${{ total }}</th></tr></table></div><p class="muted">Set a quantity to 0 to remove an item.</p><a class="btn" href="{{ url_for('checkout') }}">Go to checkout</a>{% endif %}{% endblock %}
